@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATHIR RAKIN | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Immersive Landscape Video Background Container */
+        .video-bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+            background-color: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Rotates portrait video 90 degrees left to fit landscape */
+        .video-bg-container video {
+            min-width: 100vh;
+            min-height: 100vw;
+            width: auto;
+            height: auto;
+            transform: rotate(-90deg);
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        /* Absolute UI Audio Controller HUD */
+        .audio-control-hud {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 101;
+            pointer-events: auto;
+        }
+
+        .audio-toggle-btn {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .audio-toggle-btn:hover {
+            border-color: var(--text-primary);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Dark tint layer to ensure your text stays perfectly readable */
+        .video-tint-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(10, 10, 10, 0.65);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .audio-control-hud {
+                bottom: auto;
+                top: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-bg-container">
+        <video id="bgVideo" src="bg-video.mp4" autoplay loop muted playsinline></video>
+    </div>
+    <div class="video-tint-overlay"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="audio-control-hud">
+        <button class="audio-toggle-btn" id="audioToggle" title="Toggle Audio">
+            <i class="fas fa-volume-mute" id="audioIcon"></i>
+        </button>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">AR<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="game.html">FPS Game</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-flex-wrapper" style="display: flex; justify-content: flex-start; align-items: flex-start; width: 100%; gap: 3rem;">
+            
+            <div class="hero-image-container" style="margin-top: 0.8rem;">
+                <img src="profile-pic.png" alt="Athir Rakin" class="hero-avatar">
+            </div>
+
+            <div class="hero-content" style="max-width: 700px;">
+                <h1 class="glitch" data-text="ATHIR RAKIN" style="margin-top: 0;">ATHIR RAKIN</h1>
+                <p class="tagline">Crafting digital experiences at the intersection of design and code.</p>
+                <div class="cta-buttons">
+                    <a href="profile.html" class="btn primary-btn">View Profile <i class="fas fa-arrow-right"></i></a>
+                    <a href="game.html" class="btn secondary-btn">Play Game <i class="fas fa-gamepad"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <section class="showcase">
+        <div class="section-title">
+            <h2>EXPLORE THE HUBS</h2>
+            <div class="line"></div>
+        </div>
+        
+        <div class="card-grid">
+            <a href="profile.html" class="ui-card">
+                <div class="card-num">01</div>
+                <h3>About Me</h3>
+                <p>KKTM PJ Student specializing in modern development. Discover my background, education, and tech stack.</p>
+                <span class="card-link">Enter Hub <i class="fas fa-chevron-right"></i></span>
+            </a>
+
+            <a href="game.html" class="ui-card">
+                <div class="card-num">02</div>
+                <h3>Arcade Engine</h3>
+                <p>Launch the experimental browser-based FPS Arena. Built for desktop and mobile performance.</p>
+                <span class="card-link">Launch Game <i class="fas fa-bolt"></i></span>
+            </a>
+
+            <a href="contact.html" class="ui-card">
+                <div class="card-num">03</div>
+                <h3>Secure Line</h3>
+                <p>Have a project or opportunity? Reach out directly via encrypted mail or direct instant messaging channels.</p>
+                <span class="card-link">Connect <i class="fas fa-chevron-right"></i></span>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Athir Rakin. All Rights Secured.</p>
+        <div class="footer-status">
+            <span class="status-dot"></span> System: Operational
+        </div>
+    </footer>
+
+    <script>
+        const toggle = document.querySelector('.menu-toggle');
+        const links = document.querySelector('.nav-links');
+        toggle.addEventListener('click', () => {
+            links.classList.toggle('active');
+        });
+
+        const video = document.getElementById('bgVideo');
+        const audioBtn = document.getElementById('audioToggle');
+        const audioIcon = document.getElementById('audioIcon');
+
+        audioBtn.addEventListener('click', () => {
+            if (video.muted) {
+                video.muted = false;
+                audioIcon.className = 'fas fa-volume-up';
+                audioBtn.style.borderColor = '#ffffff';
+            } else {
+                video.muted = true;
+                audioIcon.className = 'fas fa-volume-mute';
+                audioBtn.style.borderColor = 'var(--border-color)';
+            }
+        });
+    </script>
+</body>
+</html>
