@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Athir Rakin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .video-bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+            background-color: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-bg-container video {
+            min-width: 100vh;
+            min-height: 100vw;
+            width: auto;
+            height: auto;
+            transform: rotate(-90deg);
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .video-tint-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(10, 10, 10, 0.75);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .audio-control-hud {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 101;
+            pointer-events: auto;
+        }
+
+        .audio-toggle-btn {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .audio-toggle-btn:hover {
+            border-color: var(--text-primary);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .audio-control-hud { bottom: auto; top: 20px; right: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-bg-container">
+        <video id="bgVideo" src="bg-video.mp4" autoplay loop muted playsinline></video>
+    </div>
+    <div class="video-tint-overlay"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="audio-control-hud">
+        <button class="audio-toggle-btn" id="audioToggle" title="Toggle Audio">
+            <i class="fas fa-volume-mute" id="audioIcon"></i>
+        </button>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">AR<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="profile.html" class="active">Profile</a></li>
+            <li><a href="game.html">FPS Game</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="showcase">
+        <div class="section-title">
+            <h2>DEVELOPER DOSSIER</h2>
+            <div class="line"></div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+            <div class="ui-card" style="min-height: auto; background: rgba(18, 18, 18, 0.7); backdrop-filter: blur(10px);">
+                <div class="card-num">IDENTITY</div>
+                <h3>Muhammad Athir Rakin <br><span style="font-size: 1.1rem; color: #a3a3a3;">Bin Muhd Rushdi</span></h3>
+                <p style="margin-top: 1rem; border-top: 1px solid #262626; padding-top: 1rem;">
+                    <strong>Institution:</strong> KKTM PJ<br>
+                    <strong>Current Status:</strong> Semester 2C Student<br>
+                    <strong>Ambition:</strong> Professional Website Developer & Indie Game Creator
+                </p>
+            </div>
+
+            <div class="ui-card" style="min-height: auto; background: rgba(18, 18, 18, 0.7); backdrop-filter: blur(10px);">
+                <div class="card-num">CORE MISSION</div>
+                <h3>Objective</h3>
+                <p>To bridge the gap between software development, industrial engineering logic, and multimedia production. By fusing frontend architectures with industrial logic systems and advanced motion editing, I build high-performance web spaces, calculated game systems, and visually striking cinematic user interfaces.</p>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>TECHNICAL SOFTWARE CAPABILITIES</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="card-grid" style="margin-bottom: 3rem;">
+            <div class="ui-card" style="min-height: auto; padding: 1.5rem; background: rgba(18, 18, 18, 0.7); backdrop-filter: blur(10px);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                    <span>HTML5 / CSS3 Architecture</span>
+                    <span>85%</span>
+                </div>
+                <div style="background:#262626; height:4px; width:100%;"><div style="background:#fff; height:4px; width:85%;"></div></div>
+            </div>
+            <div class="ui-card" style="min-height: auto; padding: 1.5rem; background: rgba(18, 18, 18, 0.7); backdrop-filter: blur(10px);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                    <span>UI/UX Interactive Layouts</span>
+                    <span>75%</span>
+                </div>
+                <div style="background:#262626; height:4px; width:100%;"><div style="background:#fff; height:4px; width:75%;"></div></div>
+            </div>
+            <div class="ui-card" style="min-height: auto; padding: 1.5rem; background: rgba(18, 18, 18, 0.7); backdrop-filter: blur(10px);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                    <span>3D Canvas Render (Three.js)</span>
+                    <span>60%</span>
+                </div>
+                <div style="background:#262626; height:4px; width:100%;"><div style="background:#fff; height:4px; width:60%;"></div></div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>CREATIVE MEDIA & MOTION GRAPHICS</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="card-grid" style="margin-bottom: 3rem;">
+            <div class="ui-card" style="min-height: auto; padding: 1.5rem; background: rgba(18, 18, 18, 0.7); backdrop-filter: blur(10px);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                    <span>Alight Motion Editing & VFX</span>
+                    <span>90%</span>
+                </div>
+                <div style="background:#262626; height:4px; width:100%;"><div style="background:#fff; height:4px; width:90%;"></div></div>
+                <p style="font-size: 0.8rem; color: #a3a3a3; margin-top: 0.5rem;">Keyframe animation tracking, fluid transitions, graphic layers compositing, video post-production, and vector visual effects manipulation.</p>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>ENGINEERING & AUTOMATION SYSTEMS</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="card-grid">
+            <div class="ui-card" style="min-height: auto; padding: 1.5rem; background: rgba(18, 18, 18, 0.7); backdrop-filter: blur(10px);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                    <span>PLC Logic Programming</span>
+                    <span>80%</span>
+                </div>
+                <div style="background:#262626; height:4px; width:100%;"><div style="background:#fff; height:4px; width:80%;"></div></div>
+                <p style="font-size: 0.8rem; color: #a3a3a3; margin-top: 0.5rem;">Sequential execution logic, system automation architectures, and machine-state machine processing models.</p>
+            </div>
+
+            <div class="ui-card" style="min-height: auto; padding: 1.5rem; background: rgba(18, 18, 18, 0.7); backdrop-filter: blur(10px);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                    <span>AutoCAD Engineering Design</span>
+                    <span>75%</span>
+                </div>
+                <div style="background:#262626; height:4px; width:100%;"><div style="background:#fff; height:4px; width:75%;"></div></div>
+                <p style="font-size: 0.8rem; color: #a3a3a3; margin-top: 0.5rem;">Precision 2D drafting, spatial vector configurations, blueprint calculations, and 3D architectural mapping concepts.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Athir Rakin. Core Database Layer.</p>
+    </footer>
+
+    <script>
+        const video = document.getElementById('bgVideo');
+        const audioBtn = document.getElementById('audioToggle');
+        const audioIcon = document.getElementById('audioIcon');
+
+        audioBtn.addEventListener('click', () => {
+            if (video.muted) {
+                video.muted = false;
+                audioIcon.className = 'fas fa-volume-up';
+            } else {
+                video.muted = true;
+                audioIcon.className = 'fas fa-volume-mute';
+            }
+        });
+    </script>
+</body>
+</html>

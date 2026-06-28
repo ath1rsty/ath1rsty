@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Portal | Athir Rakin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .video-bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+            background-color: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-bg-container video {
+            min-width: 100vh;
+            min-height: 100vw;
+            width: auto;
+            height: auto;
+            transform: rotate(-90deg);
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .video-tint-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(10, 10, 10, 0.65);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .audio-control-hud {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 101;
+            pointer-events: auto;
+        }
+
+        .audio-toggle-btn {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .audio-toggle-btn:hover {
+            border-color: var(--text-primary);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .audio-control-hud { bottom: auto; top: 20px; right: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-bg-container">
+        <video id="bgVideo" src="bg-video.mp4" autoplay loop muted playsinline></video>
+    </div>
+    <div class="video-tint-overlay"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="audio-control-hud">
+        <button class="audio-toggle-btn" id="audioToggle" title="Toggle Audio">
+            <i class="fas fa-volume-mute" id="audioIcon"></i>
+        </button>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">AR<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="game.html">FPS Game</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="showcase">
+        <div class="section-title">
+            <h2>ESTABLISH COMMUNICATION</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+            <div class="ui-card" style="background: rgba(18, 18, 18, 0.7); backdrop-filter: blur(10px);">
+                <div>
+                    <div class="card-num"><i class="fab fa-whatsapp" style="font-size: 1.5rem;"></i></div>
+                    <h3 style="margin-top: 1rem;">Direct Messaging</h3>
+                    <p>Open secure end-to-end instant messaging session directly on WhatsApp via mobile device or web portal.</p>
+                </div>
+                <a href="https://wa.me/601129220540" target="_blank" class="btn primary-btn" style="text-align: center; display: block; margin-top: 1rem;">
+                    Launch Chat <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+
+            <div class="ui-card" style="background: rgba(18, 18, 18, 0.7); backdrop-filter: blur(10px);">
+                <div>
+                    <div class="far fa-envelope" style="font-size: 1.5rem; color: var(--accent-dim);"></div>
+                    <h3 style="margin-top: 1rem;">Secure Mailing Address</h3>
+                    <p>Transmit general inquiries, educational briefs, or project proposals straight to my processing inbox.</p>
+                </div>
+                <a href="mailto:spicydurny@gmail.com" class="btn secondary-btn" style="text-align: center; display: block; margin-top: 1rem;">
+                    Send Email <i class="fas fa-paper-plane"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Athir Rakin. Node Connection Established.</p>
+    </footer>
+
+    <script>
+        const video = document.getElementById('bgVideo');
+        const audioBtn = document.getElementById('audioToggle');
+        const audioIcon = document.getElementById('audioIcon');
+
+        audioBtn.addEventListener('click', () => {
+            if (video.muted) {
+                video.muted = false;
+                audioIcon.className = 'fas fa-volume-up';
+            } else {
+                video.muted = true;
+                audioIcon.className = 'fas fa-volume-mute';
+            }
+        });
+    </script>
+</body>
+</html>

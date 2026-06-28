@@ -1,0 +1,293 @@
+:root {
+    --bg-main: #0a0a0a;
+    --bg-card: #121212;
+    --border-color: #262626;
+    --text-primary: #ffffff;
+    --text-secondary: #a3a3a3;
+    --accent: #ffffff;
+    --accent-dim: #737373;
+    --font-family: 'Courier New', Courier, monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+.grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: linear-gradient(to right, rgba(255,255,255,0.01) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255,255,255,0.01) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- Fixed Top Left Micro Avatar Settings --- */
+.hero-image-container {
+    display: inline-block;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.hero-avatar {
+    width: 90px; /* Scaled down smaller to sit nicely in the left corner */
+    height: 90px;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 50%;
+    border: 2px solid var(--text-primary);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-avatar:hover {
+    transform: scale(1.05);
+    border-color: #a3a3a3;
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.3);
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 10%;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.navbar .logo span {
+    color: var(--accent-dim);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-primary);
+    border-bottom: 2px solid #fff;
+    padding-bottom: 4px;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+/* --- Hero Frame --- */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.tagline {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.btn {
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: 1px solid var(--text-primary);
+}
+
+.primary-btn {
+    background-color: var(--text-primary);
+    color: var(--bg-main);
+}
+
+.primary-btn:hover {
+    background-color: transparent;
+    color: var(--text-primary);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--text-primary);
+}
+
+.secondary-btn:hover {
+    background-color: var(--text-primary);
+}
+
+/* --- Grid Hub Presentation --- */
+.showcase {
+    padding: 5rem 10%;
+}
+
+.section-title {
+    margin-bottom: 3rem;
+}
+
+.section-title h2 {
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    color: var(--text-secondary);
+}
+
+.section-title .line {
+    width: 60px;
+    height: 2px;
+    background: #fff;
+    margin-top: 0.5rem;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.ui-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 250px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.ui-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--text-primary);
+}
+
+.card-num {
+    font-family: var(--font-family);
+    color: var(--accent-dim);
+    font-size: 0.9rem;
+}
+
+.ui-card h3 {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+}
+
+.ui-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-link {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+footer {
+    border-top: 1px solid var(--border-color);
+    padding: 2rem 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.footer-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #00ff66;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00ff66;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .navbar { padding: 1.5rem 5%; }
+    .hero { padding: 4rem 5% 0 5%; }
+    .hero-flex-wrapper { flex-direction: column; text-align: center; gap: 1.5rem; align-items: center !important; }
+    .hero-avatar { width: 90px; height: 90px; }
+    .hero h1 { font-size: 2.8rem; }
+    .showcase { padding: 4rem 5%; }
+    .menu-toggle { display: block; }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-main);
+        flex-direction: column;
+        padding: 2rem;
+        border-bottom: 1px solid var(--border-color);
+        gap: 1.5rem;
+        text-align: center;
+    }
+    .nav-links.active { display: flex; }
+    .cta-buttons { flex-direction: column; gap: 1rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+}
